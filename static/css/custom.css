@@ -1,0 +1,103 @@
+/* Custom styling for the bias analyzer application */
+
+/* Text input area styling */
+#content-input {
+    resize: vertical;
+    min-height: 150px;
+    border-color: var(--bs-gray-700);
+    background-color: var(--bs-gray-900);
+    color: var(--bs-light);
+}
+
+/* Progress bars */
+.progress-container {
+    margin-bottom: 1.5rem;
+}
+
+.progress {
+    background-color: var(--bs-gray-700);
+    height: 25px;
+    border-radius: 4px;
+}
+
+/* Interpretation box */
+#interpretation-box {
+    background-color: var(--bs-gray-800);
+    border-color: var(--bs-gray-700);
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+}
+
+/* Chart containers */
+.chart-container {
+    background-color: var(--bs-gray-800);
+    border-radius: 4px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Tab content */
+.tab-content {
+    background-color: var(--bs-gray-800);
+    border-color: var(--bs-gray-700);
+}
+
+.nav-tabs .nav-link {
+    color: var(--bs-gray-400);
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--bs-gray-800);
+    border-color: var(--bs-gray-700);
+    border-bottom-color: var(--bs-gray-800);
+    color: var(--bs-light);
+}
+
+/* List group items in dark theme */
+.list-group-item {
+    border-color: var(--bs-gray-700);
+}
+
+/* Improved spacing */
+.card {
+    margin-bottom: 2rem;
+}
+
+.card-header {
+    background-color: var(--bs-gray-800);
+    border-bottom: 1px solid var(--bs-gray-700);
+}
+
+/* Loading spinner */
+#loading-indicator {
+    padding: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .chart-container {
+        height: 250px !important;
+    }
+}
+
+/* Improved alert styling */
+.alert {
+    border-left: 4px solid;
+}
+
+.alert-success {
+    border-left-color: var(--bs-success);
+}
+
+.alert-warning {
+    border-left-color: var(--bs-warning);
+}
+
+.alert-danger {
+    border-left-color: var(--bs-danger);
+}
+
+.alert-info {
+    border-left-color: var(--bs-info);
+}

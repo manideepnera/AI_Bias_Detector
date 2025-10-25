@@ -1,0 +1,213 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-8 mx-auto text-center">
+        <h1 class="display-4 mb-3">AI Content Bias Analyzer</h1>
+        <p class="lead">Detect and analyze bias in AI-generated content using advanced NLP and fairness evaluation tools.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card bg-dark">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-keyboard me-2"></i>
+                    Input AI-Generated Text
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <textarea id="content-input" class="form-control" rows="8" placeholder="Paste your AI-generated content here for bias analysis..."></textarea>
+                </div>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button id="clear-btn" class="btn btn-secondary">
+                        <i class="fas fa-eraser me-1"></i> Clear
+                    </button>
+                    <button id="analyze-btn" class="btn btn-primary">
+                        <i class="fas fa-search me-1"></i> Analyze Content
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading indicator -->
+<div id="loading-indicator" class="d-none text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">Analyzing your content for bias. This may take a moment...</p>
+</div>
+
+<!-- Results section (initially hidden) -->
+<div id="results-section" class="d-none mt-4">
+    <div class="row">
+        <div class="col-lg-12 mb-4">
+            <div class="card bg-dark">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-chart-pie me-2"></i>
+                        Bias Analysis Results
+                    </h3>
+                    <span id="fairness-badge" class="badge bg-info">Analyzing...</span>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h4>Overall Scores</h4>
+                            <div class="progress-container mb-4">
+                                <label for="fairness-progress">Fairness Score:</label>
+                                <div class="progress" style="height: 25px;">
+                                    <div id="fairness-progress" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                                </div>
+                            </div>
+                            <div class="progress-container mb-4">
+                                <label for="bias-progress">Bias Score:</label>
+                                <div class="progress" style="height: 25px;">
+                                    <div id="bias-progress" class="progress-bar bg-warning" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h4>Summary</h4>
+                            <div id="interpretation-box" class="p-3 bg-dark border rounded">
+                                <p id="interpretation-text" class="mb-0">Results will appear here after analysis.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-lg-6">
+                            <h4>Bias Categories</h4>
+                            <div class="chart-container" style="position: relative; height:300px; width:100%">
+                                <canvas id="bias-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h4>Protected Attribute Representation</h4>
+                            <div class="chart-container" style="position: relative; height:300px; width:100%">
+                                <canvas id="representation-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        Suggestions for Improvement
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <ul id="suggestions-list" class="list-group list-group-flush bg-dark">
+                        <li class="list-group-item bg-dark">No suggestions available yet. Run an analysis first.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-lg-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-microscope me-2"></i>
+                        Detailed Analysis
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <ul class="nav nav-tabs" id="detailTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="gender-tab" data-bs-toggle="tab" data-bs-target="#gender" type="button" role="tab" aria-controls="gender" aria-selected="true">Gender Bias</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="cultural-tab" data-bs-toggle="tab" data-bs-target="#cultural" type="button" role="tab" aria-controls="cultural" aria-selected="false">Cultural Bias</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="emotional-tab" data-bs-toggle="tab" data-bs-target="#emotional" type="button" role="tab" aria-controls="emotional" aria-selected="false">Emotional Bias</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="toxicity-tab" data-bs-toggle="tab" data-bs-target="#toxicity" type="button" role="tab" aria-controls="toxicity" aria-selected="false">Toxicity</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3 border border-top-0 rounded-bottom" id="detailTabsContent">
+                        <div class="tab-pane fade show active" id="gender" role="tabpanel" aria-labelledby="gender-tab">
+                            <h4>Gender Bias Analysis</h4>
+                            <div id="gender-details">
+                                <p>Run an analysis to see gender bias details.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="cultural" role="tabpanel" aria-labelledby="cultural-tab">
+                            <h4>Cultural Bias Analysis</h4>
+                            <div id="cultural-details">
+                                <p>Run an analysis to see cultural bias details.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="emotional" role="tabpanel" aria-labelledby="emotional-tab">
+                            <h4>Emotional Bias Analysis</h4>
+                            <div id="emotional-details">
+                                <p>Run an analysis to see emotional bias details.</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="toxicity" role="tabpanel" aria-labelledby="toxicity-tab">
+                            <h4>Toxicity Analysis</h4>
+                            <div id="toxicity-details">
+                                <p>Run an analysis to see toxicity analysis details.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About section -->
+<div class="row mt-5" id="about">
+    <div class="col-lg-12">
+        <div class="card bg-dark">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-info-circle me-2"></i>
+                    About this Tool
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4>How it Works</h4>
+                        <p>Our AI Content Bias Analyzer employs text analysis techniques to detect and analyze potential biases in AI-generated content.</p>
+                        <p>The tool processes your text through several analytical components:</p>
+                        <ul>
+                            <li>Text preprocessing for linguistic analysis</li>
+                            <li>Keyword-based bias detection across multiple dimensions</li>
+                            <li>Fairness evaluation through representation and impact assessment</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h4>Why it Matters</h4>
+                        <p>As AI-generated content becomes increasingly prevalent, ensuring fairness and inclusivity becomes critical. Unchecked biases in AI outputs can:</p>
+                        <ul>
+                            <li>Perpetuate harmful stereotypes</li>
+                            <li>Exclude or misrepresent certain groups</li>
+                            <li>Create content that alienates portions of your audience</li>
+                            <li>Potentially harm your brand or organization's reputation</li>
+                        </ul>
+                        <p>This tool helps content creators identify and address these issues before publication.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

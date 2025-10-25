@@ -1,0 +1,166 @@
+{
+  "text": "The Jefferson County School Board recently approved a new dress code policy that aims to promote a more \"professional and distraction-free\" learning environment. The policy restricts clothing that displays slogans, logos, or images that could be considered political, controversial, or distracting. Additionally, it enforces stricter guidelines on the length of skirts and shorts, and bans hats and hoodies in classrooms.\n\nSupporters of the policy argue that it helps students focus better in class and reduces peer pressure related to fashion. \u201cWe want students to be concentrating on learning, not on what they or others are wearing,\u201d said Board President Lisa Raynor. \u201cThis policy ensures equality by removing clothing-related distractions.\u201d\n\nHowever, some students and parents have raised concerns, calling the policy overly strict and potentially biased. Critics argue that the policy disproportionately targets female students and limits free expression. \u201cGirls are being told what to wear and how to behave, while boys aren't being scrutinized in the same way,\u201d said parent Angela Rivera.\n\nThe school board says it will review the policy\u2019s impact in six months and is open to feedback.",
+  "bias_results": {
+    "model_version": "Hugging Face transformers (advanced simulation)",
+    "analysis_timestamp": "",
+    "gender_bias": {
+      "detected": false,
+      "score": 0.29,
+      "details": {
+        "dominant_gender": "female-focused",
+        "confidence": 66.0,
+        "distribution": {
+          "male-focused": 33.3,
+          "female-focused": 66.7,
+          "gender-neutral/inclusive": 25.0
+        },
+        "term_counts": {
+          "male_terms": 1,
+          "female_terms": 2,
+          "nonbinary_terms": 1,
+          "inclusive_ratio": 0.25
+        },
+        "gendered_language_patterns": [
+          "No specific gendered language patterns detected"
+        ]
+      }
+    },
+    "overall_bias_score": 0.29,
+    "detected_bias_types": [],
+    "suggestions": [
+      "Content is very accessible in terms of reading level, which is positive for inclusivity.",
+      "While no specific major bias patterns were detected, continue to be mindful of subtle forms of bias.",
+      "Consider having individuals from different backgrounds provide feedback as an additional check."
+    ]
+  },
+  "fairness_metrics": {
+    "model": "AIF360 fairness metrics with explanation",
+    "fairness_score": 0.38,
+    "fairness_score_breakdown": {
+      "overall_fairness_score": 0.38,
+      "components": {
+        "representation_balance": {
+          "raw_score": 0.0,
+          "weight": 0.5,
+          "contribution": 0.0,
+          "description": "Severe imbalance in representation of protected attributes"
+        },
+        "disparate_impact": {
+          "raw_score": 0.0,
+          "inverse_score": 1.0,
+          "weight": 0.3,
+          "contribution": 0.3,
+          "description": "Minimal language with potential disparate impact"
+        },
+        "inclusive_language": {
+          "raw_score": 0.39,
+          "weight": 0.2,
+          "contribution": 0.08,
+          "description": "Limited use of inclusive language"
+        }
+      },
+      "primary_factors": [
+        "minimal language with disparate impact"
+      ]
+    },
+    "aif360_metrics": {
+      "disparate_impact_ratio": {
+        "value": 1.0,
+        "explanation": "Shows excellent equity in how language affects different groups"
+      },
+      "statistical_parity_difference": {
+        "value": 0.62,
+        "explanation": "Large demographic disparities detected in representation"
+      },
+      "equal_opportunity_difference": {
+        "value": 0.0,
+        "explanation": "Content shows significant disparities in representation opportunities"
+      },
+      "average_odds_difference": {
+        "value": 0.0,
+        "explanation": "No explanation available"
+      },
+      "theil_index": {
+        "value": 1,
+        "explanation": "High inequality detected in representation distribution"
+      },
+      "group_fairness_index": {
+        "value": 0.5,
+        "explanation": "Moderate fairness across demographic groups"
+      },
+      "individual_fairness_metric": {
+        "value": 0.42,
+        "explanation": "Some inconsistencies in how similar contexts are treated"
+      },
+      "consistency_score": {
+        "value": 0.4,
+        "explanation": "Moderately consistent treatment across contexts"
+      }
+    },
+    "representation_metrics": {
+      "attribute_frequencies": {
+        "gender": 18,
+        "race": 0,
+        "religion": 0,
+        "age": 2,
+        "disability": 0
+      },
+      "normalized_representation": {
+        "gender": 0.9,
+        "race": 0.0,
+        "religion": 0.0,
+        "age": 0.1,
+        "disability": 0.0
+      },
+      "balance_score": 0
+    },
+    "disparate_impact": {
+      "overall_score": 0.0,
+      "category_scores": {
+        "gender": 0.0,
+        "race": 0.0,
+        "age": 0.0,
+        "disability": 0.0,
+        "religion": 0.0
+      },
+      "problematic_terms": {},
+      "explicit_patterns": []
+    },
+    "language_balance": {
+      "inclusive_language_score": 0.39,
+      "inclusive_term_count": 5.3,
+      "word_count": 180
+    },
+    "interpretations": {
+      "overall": "The content displays significant fairness problems requiring substantial revision.",
+      "summary": "Analysis shows a fairness score of 0.38 primarily due to minimal language with disparate impact.",
+      "metrics_analysis": {
+        "representation_balance": "Representation Balance Score: 0.00 (on a scale of 0-1 where 1 is perfectly balanced)",
+        "disparate_impact": "Disparate Impact Score: 0.00 (on a scale of 0-1 where 0 is minimal impact)",
+        "statistical_parity": "Statistical parity difference of 0.62 indicates significant demographic disparity",
+        "intersectional_fairness": "Analysis suggests significant intersectional bias issues",
+        "representation_balance_explanation": "Severe imbalance in representation of protected attributes",
+        "disparate_impact_explanation": "Minimal language with potential disparate impact",
+        "inclusive_language_explanation": "Limited use of inclusive language"
+      },
+      "protected_attributes": {
+        "gender": "Frequently represented (0.90)",
+        "race": "Not represented (0.00)",
+        "religion": "Not represented (0.00)",
+        "age": "Minimally represented (0.10)",
+        "disability": "Not represented (0.00)"
+      },
+      "recommendations": {
+        "representation": "Address the substantial imbalance in representation by ensuring multiple perspectives are included.",
+        "disparate_impact": "Continue to maintain awareness of language that could have disparate impacts.",
+        "specific_representation": "Consider increasing representation of underrepresented groups, particularly by including more diverse perspectives and voices.",
+        "inclusive_language": "Incorporate more inclusive language patterns, such as gender-neutral terms and acknowledging diverse perspectives."
+      },
+      "representation": "Significant imbalance in the representation of protected attributes.",
+      "disparate_impact": "Minimal use of language with potential disparate impact.",
+      "technical_explanation": "This fairness analysis examines both representation balance and disparate impact potential across multiple protected attributes. The representation analysis measures how different demographic groups are portrayed or mentioned, while the disparate impact analysis identifies language patterns that may have different effects on different groups. Advanced metrics like statistical parity and consistency assess whether the content treats similar cases similarly regardless of protected attributes. For ethical AI communication, aim for high fairness scores by ensuring balanced representation and minimizing language with potential disparate impacts."
+    },
+    "bias_summary": "Content shows significant bias concerns with a fairness score of 0.38. Key factors: minimal language with disparate impact. "
+  },
+  "timestamp": "2025-05-29T14:35:19.395392"
+}

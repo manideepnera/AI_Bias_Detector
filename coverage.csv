@@ -1,0 +1,11 @@
+File,Statements,Missing,Coverage
+E:\AiBiasDetector\app.py,45,0,100.0%
+E:\AiBiasDetector\models\bias_detector.py,364,0,100.0%
+E:\AiBiasDetector\bias_detector\text_processor.py,30,0,100.0%
+E:\AiBiasDetector\models\fairness_evaluator.py,318,0,100.0%
+E:\AiBiasDetector\bias_detector\bias_analyzer.py,70,0,100.0%
+E:\AiBiasDetector\bias_detector\fairness_evaluator.py,72,0,100.0%
+E:\AiBiasDetector\bias_detector\report_generator.py,75,0,100.0%
+E:\AiBiasDetector\models\text_processor.py,70,0,100.0%
+E:\AiBiasDetector\utils\logger.py,16,0,100.0%
+E:\AiBiasDetector\main.py,3,0,100.0%

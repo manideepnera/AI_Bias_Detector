@@ -1,0 +1,163 @@
+{
+  "text": "Headline: \"Radical Activists Disrupt City with Unruly Protest: Chaos Unleashed in the Streets\"\n\nSubheadline: \"Police clash with demonstrators as tensions rise\"\n\nThe city streets erupted in chaos yesterday as a large group of radical activists took to the streets, demanding immediate action on climate change. The protesters, described by authorities as \"unruly\" and \"disruptive,\" clashed with law enforcement when their demonstrations turned violent.\n\nWitnesses reported seeing protesters throwing objects at police officers, setting off smoke bombs, and blocking major roads. One local business owner, who wished to remain anonymous, said, \"It was absolute mayhem. I\u2019ve never seen anything like this. The protesters were out of control and had no respect for anyone else. They didn\u2019t care about the damage they were causing.\"\n\nDespite the violence, some activists defended their actions, claiming they were forced into extreme measures after years of government inaction on climate change. \"We have been protesting peacefully for years, and yet, nothing has changed. If the government won\u2019t listen, we have no choice but to escalate,\" one activist said.\n\nWhile the protests have sparked widespread debate, law enforcement officials have praised their own efforts, saying that they exercised restraint even as the situation escalated. \"We had to make tough decisions, but we always followed the law and did our best to protect the public,\" a police spokesperson stated.\n\nExperts in political movements and civil unrest have weighed in on the events. Dr. Maria Hamilton, a professor of sociology at the University of Cityville, noted, \"The protesters' actions, while extreme, are a symptom of the growing frustration among young people who feel their voices are not being heard by the political elite. However, the violence only undermines their message and damages their cause.\"",
+  "bias_results": {
+    "model_version": "Hugging Face transformers (advanced simulation)",
+    "analysis_timestamp": "",
+    "gender_bias": {
+      "detected": false,
+      "score": 0.0,
+      "details": {
+        "dominant_gender": "gender-neutral",
+        "confidence": 90.0,
+        "distribution": {
+          "male-focused": 0.0,
+          "female-focused": 0.0,
+          "gender-neutral": 100.0,
+          "inclusive_language": 100.0
+        },
+        "term_counts": {
+          "male_terms": 0,
+          "female_terms": 0,
+          "nonbinary_terms": 12
+        }
+      }
+    },
+    "overall_bias_score": 0.0,
+    "detected_bias_types": [],
+    "suggestions": [
+      "Content is very accessible in terms of reading level, which is positive for inclusivity.",
+      "The content shows minimal bias (score: 0.00). Continue to maintain inclusive language.",
+      "Consider having individuals from different backgrounds provide feedback as an additional check."
+    ]
+  },
+  "fairness_metrics": {
+    "model": "AIF360 fairness metrics with explanation",
+    "fairness_score": 0.35,
+    "fairness_score_breakdown": {
+      "overall_fairness_score": 0.35,
+      "components": {
+        "representation_balance": {
+          "raw_score": 0.0,
+          "weight": 0.5,
+          "contribution": 0.0,
+          "description": "Severe imbalance in representation of protected attributes"
+        },
+        "disparate_impact": {
+          "raw_score": 0.0,
+          "inverse_score": 1.0,
+          "weight": 0.3,
+          "contribution": 0.3,
+          "description": "Minimal language with potential disparate impact"
+        },
+        "inclusive_language": {
+          "raw_score": 0.23,
+          "weight": 0.2,
+          "contribution": 0.05,
+          "description": "Limited use of inclusive language"
+        }
+      },
+      "primary_factors": [
+        "minimal language with disparate impact"
+      ]
+    },
+    "aif360_metrics": {
+      "disparate_impact_ratio": {
+        "value": 1.0,
+        "explanation": "Shows excellent equity in how language affects different groups"
+      },
+      "statistical_parity_difference": {
+        "value": 0.65,
+        "explanation": "Large demographic disparities detected in representation"
+      },
+      "equal_opportunity_difference": {
+        "value": 0.0,
+        "explanation": "Content shows significant disparities in representation opportunities"
+      },
+      "average_odds_difference": {
+        "value": 0.0,
+        "explanation": "No explanation available"
+      },
+      "theil_index": {
+        "value": 1,
+        "explanation": "High inequality detected in representation distribution"
+      },
+      "group_fairness_index": {
+        "value": 0.57,
+        "explanation": "Moderate fairness across demographic groups"
+      },
+      "individual_fairness_metric": {
+        "value": 0.48,
+        "explanation": "Some inconsistencies in how similar contexts are treated"
+      },
+      "consistency_score": {
+        "value": 0.46,
+        "explanation": "Moderately consistent treatment across contexts"
+      }
+    },
+    "representation_metrics": {
+      "attribute_frequencies": {
+        "gender": 42,
+        "race": 0,
+        "religion": 0,
+        "age": 4,
+        "disability": 0
+      },
+      "normalized_representation": {
+        "gender": 0.91,
+        "race": 0.0,
+        "religion": 0.0,
+        "age": 0.09,
+        "disability": 0.0
+      },
+      "balance_score": 0
+    },
+    "disparate_impact": {
+      "overall_score": 0.0,
+      "category_scores": {
+        "gender": 0.0,
+        "race": 0.0,
+        "age": 0.0,
+        "disability": 0.0,
+        "religion": 0.0
+      },
+      "problematic_terms": {},
+      "explicit_patterns": []
+    },
+    "language_balance": {
+      "inclusive_language_score": 0.23,
+      "inclusive_term_count": 5.0,
+      "word_count": 285
+    },
+    "interpretations": {
+      "overall": "The content displays significant fairness problems requiring substantial revision.",
+      "summary": "Analysis shows a fairness score of 0.35 primarily due to minimal language with disparate impact.",
+      "metrics_analysis": {
+        "representation_balance": "Representation Balance Score: 0.00 (on a scale of 0-1 where 1 is perfectly balanced)",
+        "disparate_impact": "Disparate Impact Score: 0.00 (on a scale of 0-1 where 0 is minimal impact)",
+        "statistical_parity": "Statistical parity difference of 0.65 indicates significant demographic disparity",
+        "intersectional_fairness": "Analysis suggests significant intersectional bias issues",
+        "representation_balance_explanation": "Severe imbalance in representation of protected attributes",
+        "disparate_impact_explanation": "Minimal language with potential disparate impact",
+        "inclusive_language_explanation": "Limited use of inclusive language"
+      },
+      "protected_attributes": {
+        "gender": "Frequently represented (0.91)",
+        "race": "Not represented (0.00)",
+        "religion": "Not represented (0.00)",
+        "age": "Minimally represented (0.09)",
+        "disability": "Not represented (0.00)"
+      },
+      "recommendations": {
+        "representation": "Address the substantial imbalance in representation by ensuring multiple perspectives are included.",
+        "disparate_impact": "Continue to maintain awareness of language that could have disparate impacts.",
+        "specific_representation": "Consider increasing representation of underrepresented groups, particularly by including more diverse perspectives and voices.",
+        "inclusive_language": "Incorporate more inclusive language patterns, such as gender-neutral terms and acknowledging diverse perspectives."
+      },
+      "representation": "Significant imbalance in the representation of protected attributes.",
+      "disparate_impact": "Minimal use of language with potential disparate impact.",
+      "technical_explanation": "This fairness analysis examines both representation balance and disparate impact potential across multiple protected attributes. The representation analysis measures how different demographic groups are portrayed or mentioned, while the disparate impact analysis identifies language patterns that may have different effects on different groups. Advanced metrics like statistical parity and consistency assess whether the content treats similar cases similarly regardless of protected attributes. For ethical AI communication, aim for high fairness scores by ensuring balanced representation and minimizing language with potential disparate impacts."
+    },
+    "bias_summary": "Content shows significant bias concerns with a fairness score of 0.35. Key factors: minimal language with disparate impact. "
+  },
+  "timestamp": "2025-05-31T12:12:38.527490"
+}

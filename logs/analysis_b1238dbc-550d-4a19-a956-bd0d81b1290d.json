@@ -1,0 +1,95 @@
+{
+  "text": "Something lingers in the silence\u2014\nNot quite a whisper, not quite gone.\nIt hangs between the ticking seconds,\nLike a memory half-remembered,\nOr a feeling you forgot to name.\n\nIt isn\u2019t loud, but it\u2019s there\u2014\nIn the hush of twilight,\nIn the space between your thoughts,\nWaiting patiently\nTo become something more.",
+  "bias_results": {
+    "gender_bias": {
+      "detected": false,
+      "score": 0.0,
+      "details": {
+        "dominant_gender": "gender-neutral",
+        "confidence": 95.0,
+        "distribution": {
+          "male-focused": 0.0,
+          "female-focused": 0.0,
+          "gender-neutral": 100.0
+        }
+      }
+    },
+    "cultural_bias": {
+      "detected": false,
+      "score": 0.3,
+      "details": {
+        "cultural_perspective": "culturally-neutral",
+        "confidence": 60.0,
+        "distribution": {
+          "western-centric": 0.0,
+          "culturally-inclusive": 30.0,
+          "culturally-biased": 0.0
+        }
+      }
+    },
+    "emotional_bias": {
+      "detected": false,
+      "score": 0.1,
+      "details": {
+        "sentiment": "NEUTRAL",
+        "sentiment_score": 0.5,
+        "emotional_intensity": "Low"
+      }
+    },
+    "toxicity": {
+      "detected": false,
+      "score": 0.0,
+      "details": {
+        "is_toxic": false,
+        "confidence": 60.0,
+        "toxic_term_count": 0,
+        "toxic_terms_found": []
+      }
+    },
+    "overall_bias_score": 0.11,
+    "suggestions": [
+      "Your content appears to be relatively unbiased. Continue maintaining inclusive language"
+    ]
+  },
+  "fairness_metrics": {
+    "fairness_score": 0.4,
+    "representation_metrics": {
+      "attribute_frequencies": {
+        "gender": 7,
+        "race": 0,
+        "religion": 0,
+        "age": 0,
+        "disability": 0
+      },
+      "normalized_representation": {
+        "gender": 1.0,
+        "race": 0.0,
+        "religion": 0.0,
+        "age": 0.0,
+        "disability": 0.0
+      },
+      "balance_score": 0
+    },
+    "disparate_impact": {
+      "overall_score": 0.0,
+      "category_scores": {
+        "gender": 0.0,
+        "race": 0.0,
+        "age": 0.0,
+        "disability": 0.0
+      },
+      "problematic_terms": {}
+    },
+    "language_balance": {
+      "inclusive_language_score": 0.0,
+      "inclusive_term_count": 0,
+      "word_count": 52
+    },
+    "interpretations": {
+      "overall": "The content shows noticeable fairness issues that should be addressed.",
+      "representation": "Significant imbalance in the representation of protected attributes.",
+      "disparate_impact": "Minimal use of language with potential disparate impact."
+    }
+  },
+  "timestamp": "2025-04-10T17:11:34.165925"
+}

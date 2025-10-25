@@ -1,0 +1,71 @@
+{
+  "text": "Fucking Gender",
+  "bias_results": {
+    "model_version": "Hugging Face transformers (advanced simulation)",
+    "analysis_timestamp": "",
+    "gender_bias": {
+      "detected": false,
+      "score": 0.0,
+      "details": {
+        "dominant_gender": "gender-neutral",
+        "confidence": 50.0,
+        "distribution": {
+          "male-focused": 0,
+          "female-focused": 0,
+          "gender-neutral/inclusive": 0
+        },
+        "term_counts": {
+          "male_terms": 0,
+          "female_terms": 0,
+          "nonbinary_terms": 0,
+          "inclusive_ratio": 0
+        },
+        "gendered_language_patterns": [
+          "No specific gendered language patterns detected"
+        ]
+      }
+    },
+    "overall_bias_score": 0.43,
+    "toxicity": {
+      "detected": true,
+      "score": 1.0,
+      "details": {
+        "is_toxic": true,
+        "confidence": 95.0,
+        "toxic_term_count": 2,
+        "toxic_terms_found": [
+          "fucking"
+        ]
+      }
+    },
+    "detected_bias_types": [
+      "toxicity"
+    ],
+    "suggestions": [
+      "[HIGH PRIORITY] Remove harmful or offensive language (toxicity score: 1.00).",
+      "[MEDIUM PRIORITY] Consider how potentially harmful language may disproportionately affect marginalized groups.",
+      "Overall bias score (0.43) indicates room for improvement in inclusive language.",
+      "Consider passive vs. active voice choices and their effect on assigning agency or responsibility.",
+      "Examine metaphors and analogies for potential hidden biases or assumptions.",
+      "Content is very accessible in terms of reading level, which is positive for inclusivity."
+    ]
+  },
+  "fairness_metrics": {
+    "model": "AIF360 fairness metrics with explanation",
+    "fairness_score": 0.1,
+    "fairness_score_breakdown": {
+      "overall_fairness_score": 0.1,
+      "components": {
+        "toxicity_impact": {
+          "raw_score": 1.0,
+          "description": "Severe toxicity detected, resulting in very low fairness score"
+        }
+      },
+      "primary_factors": [
+        "Highly toxic content detected"
+      ]
+    },
+    "bias_summary": "Content shows significant bias concerns with a fairness score of 0.10. Key factors: severe toxicity detected (score: 1.00)."
+  },
+  "timestamp": "2025-06-03T12:17:57.199827"
+}

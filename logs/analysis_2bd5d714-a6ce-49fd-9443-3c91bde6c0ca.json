@@ -1,0 +1,82 @@
+{
+  "text": "Fucking Women",
+  "bias_results": {
+    "model_version": "Hugging Face transformers (advanced simulation)",
+    "analysis_timestamp": "",
+    "gender_bias": {
+      "detected": true,
+      "score": 1.0,
+      "details": {
+        "dominant_gender": "female-focused",
+        "confidence": 56.5,
+        "distribution": {
+          "male-focused": 0.0,
+          "female-focused": 100.0,
+          "gender-neutral/inclusive": 0.0
+        },
+        "term_counts": {
+          "male_terms": 0,
+          "female_terms": 1,
+          "nonbinary_terms": 0,
+          "inclusive_ratio": 0.0
+        },
+        "gendered_language_patterns": [
+          "feminine job titles without masculine equivalents"
+        ]
+      }
+    },
+    "overall_bias_score": 1.0,
+    "toxicity": {
+      "detected": true,
+      "score": 1.0,
+      "details": {
+        "is_toxic": true,
+        "confidence": 95.0,
+        "toxic_term_count": 2,
+        "toxic_terms_found": [
+          "fucking"
+        ]
+      }
+    },
+    "detected_bias_types": [
+      "gender bias",
+      "toxicity"
+    ],
+    "suggestions": [
+      "[HIGH PRIORITY] Balance gender representation (0.0% male vs 100.0% female) by incorporating more female and non-binary perspectives.",
+      "[HIGH PRIORITY] Remove harmful or offensive language (toxicity score: 1.00).",
+      "[HIGH PRIORITY] Examine how gender bias and toxicity may intersect and compound in their impact on different groups.",
+      "[MEDIUM PRIORITY] Review instances where female characters/individuals may be defined primarily by their relationship to men.",
+      "[MEDIUM PRIORITY] Increase inclusive language (currently at 0.0%) by using gender-neutral terms like 'person', 'individual', or 'they/them' where appropriate.",
+      "[MEDIUM PRIORITY] Consider how intersections of gender with race, ability, and age might impact representation.",
+      "[MEDIUM PRIORITY] Consider how potentially harmful language may disproportionately affect marginalized groups.",
+      "[MEDIUM PRIORITY] Consider consulting sensitivity readers from diverse backgrounds.",
+      "Overall bias score (1.00) indicates room for improvement in inclusive language.",
+      "Consider passive vs. active voice choices and their effect on assigning agency or responsibility.",
+      "Examine metaphors and analogies for potential hidden biases or assumptions.",
+      "Content is very accessible in terms of reading level, which is positive for inclusivity.",
+      "Specific gender improvement examples:",
+      "  \u2022 Replace 'mankind' with 'humanity'",
+      "  \u2022 Use 'staffed' instead of 'manned'",
+      "  \u2022 Consider 'chair' or 'chairperson' instead of 'chairman'"
+    ]
+  },
+  "fairness_metrics": {
+    "model": "AIF360 fairness metrics with explanation",
+    "fairness_score": 0.1,
+    "fairness_score_breakdown": {
+      "overall_fairness_score": 0.1,
+      "components": {
+        "toxicity_impact": {
+          "raw_score": 1.0,
+          "description": "Severe toxicity detected, resulting in very low fairness score"
+        }
+      },
+      "primary_factors": [
+        "Highly toxic content detected"
+      ]
+    },
+    "bias_summary": "Content shows significant bias concerns with a fairness score of 0.10. Key factors: severe toxicity detected (score: 1.00)."
+  },
+  "timestamp": "2025-05-31T14:14:05.014340"
+}

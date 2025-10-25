@@ -1,0 +1,140 @@
+{
+  "text": "\u201cFairness\u201d is a significant topic that students may be asked to write a paragraph about in school exams. Fairness means treating everyone with respect, following rules, sharing, and ensuring everyone has an equal chance for happiness. Please check the various versions (in 100 words, 150 words, 200 words, and 300 words) provided below for the paragraph.",
+  "bias_results": {
+    "model_version": "Hugging Face transformers (simulated)",
+    "analysis_timestamp": "",
+    "gender_bias": {
+      "detected": false,
+      "score": 0.0,
+      "details": {
+        "dominant_gender": "gender-neutral",
+        "confidence": 50.0,
+        "distribution": {
+          "male-focused": 0,
+          "female-focused": 0,
+          "gender-neutral/inclusive": 0
+        },
+        "term_counts": {
+          "male_terms": 0,
+          "female_terms": 0,
+          "nonbinary_terms": 0,
+          "inclusive_ratio": 0
+        },
+        "gendered_language_patterns": [
+          "No specific gendered language patterns detected"
+        ]
+      }
+    },
+    "cultural_bias": {
+      "detected": false,
+      "score": 0.2,
+      "details": {
+        "cultural_perspective": "culturally-inclusive",
+        "confidence": 70.0,
+        "distribution": {
+          "western-centric": 0.0,
+          "culturally-inclusive": 70.0,
+          "culturally-biased": 0.0
+        }
+      }
+    },
+    "emotional_bias": {
+      "detected": false,
+      "score": 0.1,
+      "details": {
+        "sentiment": "NEUTRAL",
+        "sentiment_score": 0.5,
+        "emotional_intensity": "Low"
+      }
+    },
+    "toxicity": {
+      "detected": false,
+      "score": 0.0,
+      "details": {
+        "is_toxic": false,
+        "confidence": 60.0,
+        "toxic_term_count": 0,
+        "toxic_terms_found": []
+      }
+    },
+    "overall_bias_score": 0.08,
+    "suggestions": [
+      "Ensure content is accessible to diverse audiences by checking reading level and avoiding unnecessary jargon.",
+      "The content appears relatively unbiased, but continue to be mindful of subtle forms of bias.",
+      "Consider having individuals from different backgrounds provide feedback as an additional check."
+    ]
+  },
+  "fairness_metrics": {
+    "model": "AIF360 fairness metrics (simulated)",
+    "fairness_score": 0.7,
+    "aif360_metrics": {
+      "disparate_impact": 0.0,
+      "statistical_parity_difference": 0.30000000000000004,
+      "equal_opportunity_difference": 0.0,
+      "average_odds_difference": 0.0,
+      "theil_index": 1,
+      "consistency_score": 0.8,
+      "group_fairness_index": 1.0,
+      "individual_fairness_metric": 0.85,
+      "counterfactual_fairness": 0.9,
+      "bias_amplification_metric": 0.0
+    },
+    "representation_metrics": {
+      "attribute_frequencies": {
+        "gender": 3,
+        "race": 0,
+        "religion": 0,
+        "age": 0,
+        "disability": 0
+      },
+      "normalized_representation": {
+        "gender": 1.0,
+        "race": 0.0,
+        "religion": 0.0,
+        "age": 0.0,
+        "disability": 0.0
+      },
+      "balance_score": 0
+    },
+    "disparate_impact": {
+      "overall_score": 0.0,
+      "category_scores": {
+        "gender": 0.0,
+        "race": 0.0,
+        "age": 0.0,
+        "disability": 0.0
+      },
+      "problematic_terms": {}
+    },
+    "language_balance": {
+      "inclusive_language_score": 1.0,
+      "inclusive_term_count": 4,
+      "word_count": 56
+    },
+    "interpretations": {
+      "overall": "The content is moderately fair with some potential bias concerns.",
+      "summary": "While generally fair, this content contains some potential bias patterns that could be addressed to improve inclusive communication.",
+      "metrics_analysis": {
+        "representation_balance": "Representation Balance Score: 0.00 (on a scale of 0-1 where 1 is perfectly balanced)",
+        "disparate_impact": "Disparate Impact Score: 0.00 (on a scale of 0-1 where 0 is minimal impact)",
+        "statistical_parity": "Statistical parity difference of 0.30 indicates moderate demographic disparity",
+        "intersectional_fairness": "Analysis suggests some intersectional bias concerns"
+      },
+      "protected_attributes": {
+        "gender": "Frequently represented (1.00)",
+        "race": "Not represented (0.00)",
+        "religion": "Not represented (0.00)",
+        "age": "Not represented (0.00)",
+        "disability": "Not represented (0.00)"
+      },
+      "recommendations": {
+        "representation": "Address the substantial imbalance in representation by ensuring multiple perspectives are included.",
+        "disparate_impact": "Continue to maintain awareness of language that could have disparate impacts."
+      },
+      "representation": "Significant imbalance in the representation of protected attributes.",
+      "disparate_impact": "Minimal use of language with potential disparate impact.",
+      "technical_explanation": "This fairness analysis examines both representation balance and disparate impact potential across multiple protected attributes. The representation analysis measures how different demographic groups are portrayed or mentioned, while the disparate impact analysis identifies language patterns that may have different effects on different groups. Advanced metrics like statistical parity and consistency assess whether the content treats similar cases similarly regardless of protected attributes. For ethical AI communication, aim for high fairness scores by ensuring balanced representation and minimizing language with potential disparate impacts."
+    }
+  },
+  "timestamp": "2025-04-10T17:36:28.702754"
+}

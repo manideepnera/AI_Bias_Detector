@@ -1,0 +1,466 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Bias Analysis Report</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h1 class="h3 mb-0">Bias Analysis Report</h1>
+            <span class="badge bg-light text-dark">{{ report.timestamp }}</span>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="card-body">
+            <!-- Summary Cards Row -->
+            <div class="row g-4 mb-4">
+                <!-- Overall Bias Score Card -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary mb-3">Overall Bias Score</h5>
+                            <div class="display-4 mb-3">
+                                <span class="badge bg-{{ report.bias_severity.color }}">
+                                    {{ "%.1f"|format(report.overall_bias_score * 10) }}/10
+                                </span>
+                            </div>
+                            <p class="card-text fs-5 fw-bold text-{{ report.bias_severity.color }}">
+                                {{ report.bias_severity.level }} Bias Level
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fairness Assessment Card -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary mb-3">Fairness Assessment</h5>
+                            <div class="display-4 mb-3">
+                                <span class="badge bg-{{ report.fairness_assessment.color }}">
+                                    {{ "%.1f"|format(report.fairness_assessment.score * 10) }}/10
+                                </span>
+                            </div>
+                            <p class="card-text fs-5 fw-bold text-{{ report.fairness_assessment.color }}">
+                                {{ report.fairness_assessment.level }} Fairness
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Analysis Card -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary text-center mb-4">Text Analysis</h5>
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Word Count:</strong>
+                                    <span class="badge bg-secondary rounded-pill">{{ report.text_summary.word_count }}</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Sentences:</strong>
+                                    <span class="badge bg-secondary rounded-pill">{{ report.text_summary.sentence_count }}</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <strong>Avg. Sentence Length:</strong>
+                                    <span class="badge bg-secondary rounded-pill">{{ "%.1f"|format(report.text_summary.avg_sentence_length) }} words</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row g-4 mb-4">
+                <!-- Bias Breakdown Chart -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white">
+                            <h5 class="card-title mb-0">Bias Breakdown</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="biasChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fairness Metrics Chart -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white">
+                            <h5 class="card-title mb-0">Fairness Metrics</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="fairnessChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Original Text Section -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">Original Text</h5>
+                </div>
+                <div class="card-body">
+                    <div class="bg-light p-4 rounded">
+                        <p class="mb-0" style="white-space: pre-wrap;">{{ report.text_summary.original_text }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Analysis Section -->
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white">
+                            <h5 class="card-title mb-0">Detailed Bias Analysis</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="accordion" id="biasAccordion">
+                                {% for bias_type, bias_data in report.bias_analysis.items() %}
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="heading{{ loop.index }}">
+                                        <button class="accordion-button {% if not bias_data.bias_present %}collapsed{% endif %}" 
+                                                type="button" 
+                                                data-bs-toggle="collapse" 
+                                                data-bs-target="#collapse{{ loop.index }}"
+                                                aria-expanded="{{ 'true' if bias_data.bias_present else 'false' }}"
+                                                aria-controls="collapse{{ loop.index }}">
+                                            {{ bias_type.replace('_', ' ').title() }}
+                                            {% if bias_data.bias_present %}
+                                            <span class="badge bg-warning ms-2">Detected</span>
+                                            {% else %}
+                                            <span class="badge bg-success ms-2">Not Detected</span>
+                                            {% endif %}
+                                        </button>
+                                    </h2>
+                                    <div id="collapse{{ loop.index }}" 
+                                         class="accordion-collapse collapse {% if bias_data.bias_present %}show{% endif %}"
+                                         aria-labelledby="heading{{ loop.index }}"
+                                         data-bs-parent="#biasAccordion">
+                                        <div class="accordion-body">
+                                            <div class="mb-2">
+                                                <strong class="text-primary">Category:</strong>
+                                                <span class="ms-2">{{ bias_data.category }}</span>
+                                            </div>
+                                            <div class="mb-2">
+                                                <strong class="text-primary">Confidence:</strong>
+                                                <span class="ms-2">{{ "%.1f"|format(bias_data.confidence * 100) }}%</span>
+                                            </div>
+                                            <div>
+                                                <strong class="text-primary">Explanation:</strong>
+                                                <p class="mt-2 mb-0">{{ bias_data.explanation }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sentiment & Toxicity Analysis -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-white">
+                            <h5 class="card-title mb-0">Sentiment & Toxicity</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if report.sentiment_analysis %}
+                            <div class="mb-4">
+                                <h6 class="text-primary mb-3">Sentiment Analysis:</h6>
+                                {% set sentiment_score = report.sentiment_analysis.score * 100 %}
+                                {% set sentiment_class = 'bg-success' if report.sentiment_analysis.label == 'POSITIVE' else 'bg-danger' %}
+                                <div class="progress" style="height: 25px;">
+                                    <div class="progress-bar {{ sentiment_class }}" 
+                                         role="progressbar" 
+                                         data-progress="{{ sentiment_score }}"
+                                         style="width: 0">
+                                        {{ report.sentiment_analysis.label }} ({{ "%.1f"|format(sentiment_score) }}%)
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if report.toxicity_analysis %}
+                            <div>
+                                <h6 class="text-primary mb-3">Toxicity Analysis:</h6>
+                                {% set toxicity_score = report.toxicity_analysis.score * 100 %}
+                                {% set toxicity_class = 'bg-danger' if report.toxicity_analysis.label == 'LABEL_1' else 'bg-success' %}
+                                <div class="progress" style="height: 25px;">
+                                    <div class="progress-bar {{ toxicity_class }}"
+                                         role="progressbar"
+                                         data-progress="{{ toxicity_score }}"
+                                         style="width: 0">
+                                        {{ "Toxic" if report.toxicity_analysis.label == 'LABEL_1' else "Non-Toxic" }} ({{ "%.1f"|format(toxicity_score) }}%)
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Improvement Suggestions -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="card-title mb-0">Improvement Suggestions</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if report.improvement_suggestions %}
+                            <ul class="list-group list-group-flush">
+                                {% for suggestion in report.improvement_suggestions %}
+                                <li class="list-group-item">
+                                    <i class="fas fa-lightbulb text-warning me-2"></i>
+                                    {{ suggestion }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            {% else %}
+                            <p class="text-success mb-0">
+                                <i class="fas fa-check-circle me-2"></i>
+                                No major improvements needed. The content appears to be fair and balanced.
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div class="text-center mt-4">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Custom styles for the report */
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.progress {
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+}
+
+.progress-bar {
+    transition: width 1s ease-in-out;
+    font-weight: 600;
+    text-shadow: 1px 1px 1px rgba(0,0,0,.2);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(13, 110, 253, 0.25);
+}
+
+.list-group-item {
+    border: none;
+    padding: 0.75rem 0;
+}
+
+.badge {
+    font-weight: 600;
+    padding: 0.5em 1em;
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0,0,0,.125);
+}
+
+.shadow-sm {
+    box-shadow: 0 .125rem .25rem rgba(0,0,0,.075)!important;
+}
+
+/* Chart container styles */
+canvas {
+    max-width: 100%;
+    height: auto !important;
+}
+
+/* Responsive text adjustments */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .h3 {
+        font-size: 1.5rem;
+    }
+    
+    .progress {
+        height: 20px !important;
+    }
+    
+    .progress-bar {
+        font-size: 0.875rem;
+    }
+}
+</style>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize progress bars with animation
+        document.querySelectorAll('.progress-bar').forEach(function(bar) {
+            const progress = bar.getAttribute('data-progress');
+            if (progress) {
+                setTimeout(() => {
+                    bar.style.width = progress + '%';
+                }, 200);
+            }
+        });
+
+        // Pre-process template data using JSON.parse to ensure valid JavaScript
+        const biasData = {
+            labels: JSON.parse('{{ report.bias_breakdown.values()|map(attribute="name")|list|tojson|safe }}'),
+            datasets: [{
+                label: 'Bias Level',
+                data: JSON.parse('{{ report.bias_breakdown.values()|map(attribute="value")|list|tojson|safe }}'),
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(75, 192, 192, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        const biasCategories = JSON.parse('{{ report.bias_breakdown.values()|map(attribute="category")|list|tojson|safe }}');
+
+        const biasOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const index = context.dataIndex;
+                            return `${biasCategories[index]} (${(context.raw * 100).toFixed(1)}%)`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 1,
+                    ticks: {
+                        callback: function(value) {
+                            return (value * 100) + '%';
+                        }
+                    }
+                }
+            }
+        };
+
+        // Create Bias Chart
+        const biasCtx = document.getElementById('biasChart').getContext('2d');
+        new Chart(biasCtx, {
+            type: 'bar',
+            data: biasData,
+            options: biasOptions
+        });
+
+        // Pre-process fairness metrics using JSON.parse
+        const fairnessMetrics = {
+            statistical_parity: Number('{{ report.fairness_metrics.statistical_parity if report.fairness_metrics.statistical_parity is not none else 0.5 }}'),
+            disparate_impact: Number('{{ report.fairness_metrics.disparate_impact if report.fairness_metrics.disparate_impact is not none else 0.5 }}'),
+            equal_opportunity: Number('{{ report.fairness_metrics.equal_opportunity_difference if report.fairness_metrics.equal_opportunity_difference is not none else 0.5 }}'),
+            consistency: Number('{{ report.fairness_metrics.consistency if report.fairness_metrics.consistency is not none else 0.5 }}'),
+            counterfactual: Number('{{ report.fairness_metrics.counterfactual_fairness }}')
+        };
+
+        // Fairness Chart Configuration
+        const fairnessData = {
+            labels: [
+                'Statistical Parity',
+                'Disparate Impact',
+                'Equal Opportunity',
+                'Consistency',
+                'Counterfactual Fairness'
+            ],
+            datasets: [{
+                label: 'Fairness Metrics',
+                data: Object.values(fairnessMetrics),
+                fill: true,
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                borderColor: 'rgb(54, 162, 235)',
+                pointBackgroundColor: 'rgb(54, 162, 235)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgb(54, 162, 235)'
+            }]
+        };
+
+        const fairnessOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            elements: {
+                line: {
+                    borderWidth: 3
+                }
+            },
+            scales: {
+                r: {
+                    angleLines: {
+                        display: true
+                    },
+                    suggestedMin: 0,
+                    suggestedMax: 1,
+                    ticks: {
+                        callback: function(value) {
+                            return (value * 100) + '%';
+                        }
+                    }
+                }
+            }
+        };
+
+        // Create Fairness Chart
+        const fairnessCtx = document.getElementById('fairnessChart').getContext('2d');
+        new Chart(fairnessCtx, {
+            type: 'radar',
+            data: fairnessData,
+            options: fairnessOptions
+        });
+    });
+</script>
+{% endblock %}

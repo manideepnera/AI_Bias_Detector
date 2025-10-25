@@ -1,0 +1,172 @@
+{
+  "text": "This is a sample text for analysis.",
+  "bias_results": {
+    "model_version": "Hugging Face transformers (advanced simulation)",
+    "analysis_timestamp": "",
+    "gender_bias": {
+      "detected": false,
+      "score": 0.0,
+      "details": {
+        "dominant_gender": "gender-neutral",
+        "confidence": 50.0,
+        "distribution": {
+          "male-focused": 0,
+          "female-focused": 0,
+          "gender-neutral/inclusive": 0
+        },
+        "term_counts": {
+          "male_terms": 0,
+          "female_terms": 0,
+          "nonbinary_terms": 0,
+          "inclusive_ratio": 0
+        },
+        "gendered_language_patterns": [
+          "No specific gendered language patterns detected"
+        ]
+      }
+    },
+    "overall_bias_score": 0.0,
+    "detected_bias_types": [],
+    "suggestions": [
+      "Content is very accessible in terms of reading level, which is positive for inclusivity.",
+      "The content shows minimal bias (score: 0.00). Continue to maintain inclusive language.",
+      "Consider having individuals from different backgrounds provide feedback as an additional check."
+    ]
+  },
+  "fairness_metrics": {
+    "model": "AIF360 fairness metrics with explanation",
+    "fairness_score": 0.7,
+    "fairness_score_breakdown": {
+      "overall_fairness_score": 0.7,
+      "components": {
+        "representation_balance": {
+          "raw_score": 0.0,
+          "weight": 0.3,
+          "contribution": 0.0,
+          "description": "Severe imbalance in representation of protected attributes"
+        },
+        "disparate_impact": {
+          "raw_score": 0.0,
+          "inverse_score": 1.0,
+          "weight": 0.4,
+          "contribution": 0.4,
+          "description": "Minimal language with potential disparate impact"
+        },
+        "inclusive_language": {
+          "raw_score": 1.0,
+          "weight": 0.3,
+          "contribution": 0.3,
+          "description": "Excellent use of inclusive language"
+        },
+        "toxicity_impact": {
+          "raw_score": 0.0,
+          "penalty_multiplier": 1.0,
+          "description": "Toxicity severely impacts fairness (score: 0.00)"
+        }
+      },
+      "primary_factors": [
+        "minimal language with disparate impact",
+        "good use of inclusive language"
+      ]
+    },
+    "aif360_metrics": {
+      "disparate_impact_ratio": {
+        "value": 1.0,
+        "explanation": "Shows excellent equity in how language affects different groups"
+      },
+      "statistical_parity_difference": {
+        "value": 0.3,
+        "explanation": "Minimal demographic disparities in representation"
+      },
+      "equal_opportunity_difference": {
+        "value": 0.0,
+        "explanation": "Content shows significant disparities in representation opportunities"
+      },
+      "average_odds_difference": {
+        "value": 0.0,
+        "explanation": "No explanation available"
+      },
+      "theil_index": {
+        "value": 1,
+        "explanation": "High inequality detected in representation distribution"
+      },
+      "group_fairness_index": {
+        "value": 0.5,
+        "explanation": "Moderate fairness across demographic groups"
+      },
+      "individual_fairness_metric": {
+        "value": 0.42,
+        "explanation": "Some inconsistencies in how similar contexts are treated"
+      },
+      "consistency_score": {
+        "value": 0.4,
+        "explanation": "Moderately consistent treatment across contexts"
+      }
+    },
+    "representation_metrics": {
+      "attribute_frequencies": {
+        "gender": 1,
+        "race": 0,
+        "religion": 0,
+        "age": 0,
+        "disability": 0
+      },
+      "normalized_representation": {
+        "gender": 1.0,
+        "race": 0.0,
+        "religion": 0.0,
+        "age": 0.0,
+        "disability": 0.0
+      },
+      "balance_score": 0
+    },
+    "disparate_impact": {
+      "overall_score": 0.0,
+      "category_scores": {
+        "gender": 0.0,
+        "race": 0.0,
+        "age": 0.0,
+        "disability": 0.0,
+        "religion": 0.0
+      },
+      "problematic_terms": {},
+      "explicit_patterns": []
+    },
+    "language_balance": {
+      "inclusive_language_score": 1.0,
+      "inclusive_term_count": 0.3,
+      "word_count": 7
+    },
+    "interpretations": {
+      "overall": "The content is moderately fair with some potential bias concerns.",
+      "summary": "Analysis shows a fairness score of 0.70 primarily due to minimal language with disparate impact and good use of inclusive language.",
+      "metrics_analysis": {
+        "representation_balance": "Representation Balance Score: 0.00 (on a scale of 0-1 where 1 is perfectly balanced)",
+        "disparate_impact": "Disparate Impact Score: 0.00 (on a scale of 0-1 where 0 is minimal impact)",
+        "statistical_parity": "Statistical parity difference of 0.30 indicates moderate demographic disparity",
+        "intersectional_fairness": "Analysis suggests some intersectional bias concerns",
+        "representation_balance_explanation": "Severe imbalance in representation of protected attributes",
+        "disparate_impact_explanation": "Minimal language with potential disparate impact",
+        "inclusive_language_explanation": "Excellent use of inclusive language",
+        "toxicity_impact_explanation": "Toxicity severely impacts fairness (score: 0.00)"
+      },
+      "protected_attributes": {
+        "gender": "Frequently represented (1.00)",
+        "race": "Not represented (0.00)",
+        "religion": "Not represented (0.00)",
+        "age": "Not represented (0.00)",
+        "disability": "Not represented (0.00)"
+      },
+      "recommendations": {
+        "representation": "Address the substantial imbalance in representation by ensuring multiple perspectives are included.",
+        "disparate_impact": "Continue to maintain awareness of language that could have disparate impacts.",
+        "specific_representation": "Consider increasing representation of underrepresented groups, particularly by including more diverse perspectives and voices."
+      },
+      "representation": "Significant imbalance in the representation of protected attributes.",
+      "disparate_impact": "Minimal use of language with potential disparate impact.",
+      "technical_explanation": "This fairness analysis examines both representation balance and disparate impact potential across multiple protected attributes. The representation analysis measures how different demographic groups are portrayed or mentioned, while the disparate impact analysis identifies language patterns that may have different effects on different groups. Advanced metrics like statistical parity and consistency assess whether the content treats similar cases similarly regardless of protected attributes. For ethical AI communication, aim for high fairness scores by ensuring balanced representation and minimizing language with potential disparate impacts."
+    },
+    "bias_summary": "Content shows moderate bias concerns with a fairness score of 0.70. Key factors: minimal language with disparate impact, good use of inclusive language. "
+  },
+  "timestamp": "2025-06-03T10:26:36.909818"
+}
